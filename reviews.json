@@ -1,5 +1,5 @@
 {
- "fetched": "2026-11-18",
+ "fetched": "2026-11-30",
  "stays": {
   "perla": {
    "rating": 4.96,
@@ -287,8 +287,8 @@
    ]
   },
   "varanda": {
-   "rating": 4.89,
-   "count": 9,
+   "rating": 4.9,
+   "count": 10,
    "categories": [
     [
      "Cleanliness",
@@ -316,6 +316,17 @@
     ]
    ],
    "reviews": [
+    {
+     "id": "1823985837243129325",
+     "name": "Harald",
+     "from": "7 years on Airbnb",
+     "date": "2026-11-21",
+     "rating": 5,
+     "stay": "Stayed over a week",
+     "text": "We stayed in the apartment for 4 weeks in the fall to escape the German fall and felt right at home. \nThe apartment has a very good layout: a large eat-in kitchen, a bedroom with a comfortable double bed, a spacious bathroom and a room with a single bed. The kitchen is very well equipped for having breakfast and cooking there. There was nothing missing: Dishwasher tablets, dish soap, pepper, salt, etc. were sufficiently available. There was also detergent for the washing machine. The Wi-Fi is excellent.\nWe made extensive use of the terrace. There are 4 loungers, a sofa corner and a stone table that we positioned so that we could always have dinner with a view of the sunset. The weather was very pleasant, with a low of 19 degrees and a high of 25 degrees.\nThe location of the apartment is great. The bus stop for line 2 is 50 meters away, and 2 big supermarkets and various restaurants are within a 5-minute walk.\nCommunicating with Natalia was very pleasant.",
+     "original": "Wir waren im Herbst für 4 Wochen in der Wohnung um dem deutschen Herbst zu entfliehen und haben uns gleich wie zu Hause gefühlt. \nDie Wohnung ist sehr gut geschnitten: große Wohnküche, Schlafzimmer mit bequemem Doppelbett, geräumiges Bad und ein Zimmer mit einem Einzelbett. Die Küche ist sehr gut ausgestattet um dort zu frühstücken und zu Kochen, es hat an nichts gefehlt: Geschirrtabs, Spülmittel, Pfeffer, Salz usw. waren ausreichend vorhanden. Auch Waschmittel für die Waschmaschine. Das WLan ist ausgezeichnet.\nWir haben die Terrasse sehr ausgiebig genutzt. Es gibt 4 Liegen, eine Sofaecke und einen Steintisch den wir so positioniert haben damit wir immer mit Sicht zum Sonnenuntergang Abendessen konnten. Das Wetter was sehr angenehm mit Tiefsttemperatur von 19 und Höchsttemperatur von 25 Grad.\nDie Lage der Wohnung ist super, in 50 Meter die Bushaltestelle der Linie 2, 2 große Supermärkte in 5 Minuten zu Fuß erreichbar, und diverse Restaurants.\nDer Kontakt zu Natalia war sehr angenehm.",
+     "lang": "German"
+    },
     {
      "id": "1793312364237693505",
      "name": "Ola",
