@@ -259,6 +259,17 @@ footer li{margin-bottom:9px}
 .foot-brand span{color:var(--sea)}
 .foot-legal{border-top:1px solid rgba(255,255,255,.13);padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between;color:var(--ink-3);font-size:.83rem}
 
+/* Re:solve credit, last item of the bottom row (build.mjs, RS_CREDIT). Small and calm:
+   the line keeps the grey of this row, the letters take the footer text colour,
+   the colon is the light Re:solve blue that reads on a dark footer. */
+.foot-legal{align-items:center}
+.rs-credit{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;white-space:nowrap}
+.rs-credit .rs-logo{display:block;height:15px;width:auto;color:#cfc9c1;transition:transform .25s ease}
+.rs-credit .rs-c{fill:#7aa2ff}
+.rs-credit:hover span,.rs-credit:focus-visible span{text-decoration:underline}
+.rs-credit:hover .rs-logo,.rs-credit:focus-visible .rs-logo{transform:translateY(-1px)}
+@media (max-width:760px){ .foot-legal{flex-direction:column;align-items:flex-start} }   /* phone: one line each, credit last */
+
 /* --------------------------------------------------------------- lightbox */
 .lb{
   position:fixed;inset:0;z-index:200;background:rgba(20,18,16,.94);

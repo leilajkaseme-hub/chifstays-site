@@ -25,6 +25,15 @@ const brandFoot = HAS_LOGO
 
 const SITE = "https://chifstays.com";   // acheté 2026-09-04 chez Spaceship
 
+/* « Website by Re:solve » at the end of the footer, on every page (Theo, 4 Dec 2026).
+   The wordmark is the real Re:solve one, copied as is from
+   apps/resolve-lusion/brand/credit/wordmark.svg into assets/rs-wordmark.svg, and inlined here.
+   Madeira client, English site: the link goes to the root of resolvestudio.pt (never resolve.pt).
+   The rs-credit markers let a script find and replace it. Styles: "Re:solve credit" in style.css. */
+const RS_LINK = "https://resolvestudio.pt/?utm_source=chifstays.com&amp;utm_medium=referral&amp;utm_campaign=site-credit";
+const RS_CREDIT = `<!-- rs-credit --><a class="rs-credit" href="${RS_LINK}" rel="noopener" target="_blank"><span>Website by</span>${
+  readFileSync("assets/rs-wordmark.svg", "utf8").trim()}</a><!-- /rs-credit -->`;
+
 /* The hero grid is one tall picture and four small ones, so it needs exactly
    five. Six would wrap onto a third row and break the block. [stay, photo]. */
 const HERO_FIVE = [[0, 0], [1, 1], [0, 5], [1, 2], [0, 9]];
@@ -530,6 +539,7 @@ ${body}
     <div class="foot-legal">
       <span>© ${new Date().getFullYear()} Chifstay · Funchal, Madeira, Portugal</span>
       <span>Card payments by Stripe.</span>
+      ${RS_CREDIT}
     </div>
   </div>
 </footer>
