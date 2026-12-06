@@ -12,6 +12,11 @@
  */
 import { writeFileSync, existsSync, readFileSync } from "node:fs";
 
+/* « Visit in 360° » button on the apartment pages. Off since 6 Dec 2026: the AI-made 360 photos were taken down,
+   Theo shoots real 360 photos. With them: put the photos in assets/tour360/<flat>/, fix assets/tour360/<flat>.json,
+   set this to true, node build.mjs. Engine: tour360/ (README in visit.src.js). */
+const TOUR360 = false;
+
 /* The wordmark is used only if it is actually on disk. Until make-logo.sh has
    run there is no file, and a nav pointing at a missing image is worse than
    the text it replaced, so the text stays. */
@@ -780,12 +785,12 @@ function listing(s) {
   <div class="gal rv">
       ${gallery}
       ${rest}
-      <button type="button" class="v360-open" data-visit="assets/tour360/${s.key}.json" aria-label="Visit ${esc(s.name)} in 360 degrees">
+      ${TOUR360 ? `<button type="button" class="v360-open" data-visit="assets/tour360/${s.key}.json" aria-label="Visit ${esc(s.name)} in 360 degrees">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v20" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
         <span>Visit in 360°</span>
-      </button>
+      </button>` : ""}
   </div>
-  <script src="assets/tour360/loader.js" defer></script>
+  ${TOUR360 ? `<script src="assets/tour360/loader.js" defer></script>` : ""}
 
   <div class="cols">
     <div>
