@@ -86,6 +86,19 @@ const STAYS = [
     dir: "perla",
     hero: "terrasse-vue-mer",
     // The order the gallery and the lightbox use.
+    /* Guided visit (6 Dec 2026): the real walk-through filmed in the flat (the
+       Vrbo listing video), cut into rooms. t = where the visit stops, in seconds. */
+    tour: [
+      [1.0, "Entrance", "The front door and the hallway"],
+      [6.0, "Living and dining room", "Sofa, dining table and big windows"],
+      [10.5, "The view", "Funchal bay from the living room window"],
+      [23.0, "Bathroom", "Shower, toilet and bidet"],
+      [24.6, "Main bedroom", "Double bed and a door to the balcony"],
+      [29.6, "Second bedroom", "Day bed, shelves, its own balcony door"],
+      [36.5, "The XL terrace", "Table, sofa and loungers over the rooftops"],
+      [46.0, "Sea view", "From the terrace to the bay and the cliffs"],
+      [54.5, "Kitchen", "Fully equipped, with a table for four"],
+    ],
     photos: [
       ["terrasse-vue-mer",   "The XL terrace, looking over the rooftops of Funchal to the sea"],
       ["salon-balcon",       "The living room, opening onto the balcony and the bay"],
@@ -179,6 +192,18 @@ const STAYS = [
     badgeNote: "Free parking on site, which is rare in this part of Funchal.",
     dir: "varanda",
     hero: "terrasse-transats",
+    tour: [
+      [1.0, "Entrance", "The front door and the hallway"],
+      [4.5, "Living room", "Sofa, dining table and the doors to the terrace"],
+      [10.5, "Kitchen", "Fully equipped, with the fridge freezer"],
+      [21.0, "Second bedroom", "Single bed and a clothes rail"],
+      [27.0, "Bathroom", "Walk-in shower"],
+      [39.0, "Double bedroom", "Double bed, wardrobes, terrace door"],
+      [55.5, "The terrace", "Big and sunny, with a sea view between the houses"],
+      [69.0, "Outdoor lounge", "Sofa, armchairs and a coffee table"],
+      [76.5, "Outdoor sink and washing machine", "Under the small tiled roof"],
+      [94.5, "Sea view", "The garden and the ocean, at the end of the terrace"],
+    ],
     photos: [
       ["terrasse-transats", "The private terrace, with loungers facing the water"],
       ["salon-canape",      "The living room, in white and pale wood"],
@@ -544,6 +569,7 @@ ${body}
 
 <script src="app.js"></script>
 ${booking ? '<script src="booking.js"></script>' : ""}
+${booking ? '<script src="tour.js" defer></script>' : ""}
 ${map ? '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>\n<script src="map.js"></script>' : ""}
 </body>
 </html>
@@ -754,6 +780,29 @@ ${nearbyBlock(null)}
   });
 }
 
+/* ------------------------------------------------------------ guided visit */
+/* The real walk-through video, stopped room by room (6 Dec 2026, Theo: « une
+   visite, super facile, meme quelqu'un qui a 70 ans comprend »). tour.js opens
+   it full screen: one big "Next room" button, the list of rooms, nothing else. */
+function tourBlock(s) {
+  if (!s.tour) return "";
+  const data = { video: `assets/tour/${s.key}.mp4`, poster: `assets/tour/${s.key}-poster.jpg`, name: s.name,
+    stops: s.tour.map(([t, name, note]) => ({ t, name, note })) };
+  return `<section class="tour rv" aria-label="Guided visit">
+    <button class="tour-card" type="button" data-tour="${esc(JSON.stringify(data))}">
+      <span class="tour-poster"><img src="${data.poster}" alt="" loading="lazy" decoding="async" width="720" height="1280">
+        <span class="tour-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+      <span class="tour-text">
+        <span class="eyebrow">Guided visit</span>
+        <span class="tour-h">Walk through the apartment</span>
+        <span class="tour-p">Filmed in the flat itself. Go from room to room with one button, at your own pace.</span>
+        <span class="tour-rooms">${s.tour.map(([, n]) => `<span>${esc(n)}</span>`).join("")}</span>
+        <span class="btn btn-p btn-lg tour-go">Start the visit</span>
+      </span>
+    </button>
+  </section>`;
+}
+
 /* ------------------------------------------------------------ listing page */
 function listing(s) {
   /* One gallery, not two. The five that show are the grid; the rest are in the
@@ -781,6 +830,8 @@ function listing(s) {
       ${gallery}
       ${rest}
   </div>
+
+  ${tourBlock(s)}
 
   <div class="cols">
     <div>
