@@ -1,0 +1,33 @@
+/* Chifstays 360 visit (tour360/visit.src.js). Airbnb-clean: white chips, sea blue, Figtree. */
+html.v360-lock,html.v360-lock body{overflow:hidden}
+.v360{position:fixed;inset:0;z-index:1000;background:#0d1116;font-family:Figtree,system-ui,sans-serif;color:#1b2027}
+.v360-stage{position:absolute;inset:0}
+.v360-top{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;right:14px;display:flex;align-items:center;gap:12px;pointer-events:none;z-index:5}
+.v360-close{pointer-events:auto;display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border-radius:999px;border:0;
+  background:#fff;color:#1b2027;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.v360-room{margin:0 auto;transform:translateX(-40px);background:rgba(13,17,22,.6);color:#fff;font-weight:800;font-size:1.15rem;
+  padding:10px 18px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.v360-room:empty{display:none}
+.v360-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;pointer-events:none;text-align:center;color:#fff;
+  background:rgba(13,17,22,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:18px 24px;border-radius:18px;
+  display:flex;flex-direction:column;gap:4px;transition:opacity .5s ease}
+.v360-hint b{font-size:1.25rem}
+.v360-hint span{font-size:1rem;opacity:.9}
+.v360-hint.gone{opacity:0}
+.v360-rooms{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;gap:10px;overflow-x:auto;padding:14px 14px max(14px,env(safe-area-inset-bottom));
+  background:linear-gradient(to top,rgba(13,17,22,.75),rgba(13,17,22,0));scrollbar-width:none}
+.v360-rooms::-webkit-scrollbar{display:none}
+.v360-chip{flex:none;display:flex;flex-direction:column;gap:6px;width:132px;padding:6px;border:2px solid transparent;border-radius:14px;
+  background:#fff;font:inherit;font-weight:700;font-size:.9rem;color:#1b2027;text-align:left;cursor:pointer}
+.v360-chip img{width:100%;height:72px;object-fit:cover;border-radius:9px;display:block}
+.v360-chip span{padding:0 4px 2px;line-height:1.25}
+.v360-chip.on{border-color:#0a6ba8;box-shadow:0 0 0 3px rgba(10,107,168,.35)}
+.v360-arrow{width:100%;height:100%;cursor:pointer;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));transition:transform .15s ease}
+.v360-arrow:hover{transform:scale(1.08)}
+.v360 button:focus-visible{outline:3px solid #7cc4f5;outline-offset:2px}
+@media(max-width:640px){
+  .v360-room{transform:none;margin-left:0;font-size:1rem}
+  .v360-chip{width:112px;font-size:.84rem}
+  .v360-chip img{height:60px}
+}
+@media(prefers-reduced-motion:reduce){.v360-hint{transition:none}}
