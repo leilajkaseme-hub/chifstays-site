@@ -197,10 +197,14 @@
 
     var name = field(s, 'Your name', 'text', 'bkName');
     var mail = field(s, 'Email', 'email', 'bkMail');
+    /* WhatsApp number (6 Dec 2026): the owner's confirmation mail has a button
+       that opens WhatsApp with the welcome message already written. */
+    var tel = field(s, 'WhatsApp or phone, with country code', 'tel', 'bkTel');
+    tel.placeholder = '+44 7700 900123';
 
     var go = el('button', 'btn btn-p btn-lg bk-go', 'Book and pay the deposit');
     go.type = 'button';
-    go.onclick = function () { checkout(name.value, mail.value, go); };
+    go.onclick = function () { checkout(name.value, mail.value, tel.value, go); };
     s.appendChild(go);
 
     s.appendChild(el('p', 'bk-note', 'Card payment through Stripe. No Airbnb fees. The Funchal tourist tax (€2 per adult per night, 7 nights at most) is paid on arrival.'));
@@ -212,7 +216,7 @@
     l.appendChild(el('span', null, label));
     var i = document.createElement('input');
     i.type = type; i.id = id; i.required = true;
-    i.autocomplete = type === 'email' ? 'email' : 'name';
+    i.autocomplete = type === 'email' ? 'email' : type === 'tel' ? 'tel' : 'name';
     l.appendChild(i);
     parent.appendChild(l);
     return i;
@@ -282,15 +286,21 @@
     if (sum) sum.appendChild(p);
   }
 
-  function checkout(name, mail, button) {
-    if (!name || !mail) { showError('Please fill in your name and email.'); return; }
+  function checkout(name, mail, phone, button) {
+    if (!name || !mail || !phone) { showError('Please fill in your name, email and phone number.'); return; }
+    phone = phone.trim();
+    var digits = phone.replace(/\D/g, '');
+    if (!/^(\+|00)/.test(phone) || digits.length < 8) {
+      showError('Please write your phone number with its country code, for example +44 7700 900123.');
+      return;
+    }
     button.disabled = true;
     button.textContent = 'Taking you to payment…';
 
     fetch(API + '/v1/checkout', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ stay: STAY, from: from, to: to, name: name, email: mail }),
+      body: JSON.stringify({ stay: STAY, from: from, to: to, name: name, email: mail, phone: phone }),
     })
       .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, b: b }; }); })
       .then(function (res) {
