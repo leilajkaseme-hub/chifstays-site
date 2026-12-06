@@ -27,9 +27,9 @@ const SITE = "https://chifstays.com";   // acheté 2026-09-04 chez Spaceship
 
 /* « Website by Re:solve » at the end of the footer, on every page (Theo, 4 Dec 2026: « plus minimaliste »).
    One line of text, same size as the copyright next to it; « Re:solve » in white neon with blue neon dots (6 Dec 2026).
-   Madeira client, English site: the link goes to the root of resolvestudio.pt (never resolve.pt).
+   English site: the link goes to the root of weresolve.co (Theo, 6 Dec 2026: « chifbay and chifstays goes to weresolve »).
    The rs-credit markers let a script find and replace it. Styles: "Re:solve credit" in style.css. */
-const RS_LINK = "https://resolvestudio.pt/?utm_source=chifstays.com&amp;utm_medium=referral&amp;utm_campaign=site-credit";
+const RS_LINK = "https://weresolve.co/?utm_source=chifstays.com&amp;utm_medium=referral&amp;utm_campaign=site-credit";
 const RS_CREDIT = `<!-- rs-credit --><a class="rs-credit" href="${RS_LINK}" rel="noopener" target="_blank">Website by <b>Re<span class="rs-dots">:</span>solve</b></a><!-- /rs-credit -->`;
 
 /* The hero grid is one tall picture and four small ones, so it needs exactly
