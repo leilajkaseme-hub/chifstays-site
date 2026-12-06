@@ -1,0 +1,168 @@
+{
+ "name": "Perla do Oceano",
+ "start": "living",
+ "nodes": [
+  {
+   "id": "living",
+   "name": "Living room",
+   "panorama": "perla/living-6k.jpg",
+   "panoramaSmall": "perla/living-4k.jpg",
+   "thumb": "perla/living-t.jpg",
+   "links": [
+    {
+     "to": "hall",
+     "yaw": 170,
+     "pitch": -12
+    },
+    {
+     "to": "balcony",
+     "yaw": -95,
+     "pitch": -12
+    }
+   ]
+  },
+  {
+   "id": "balcony",
+   "name": "Sea view balcony",
+   "panorama": "perla/balcony-6k.jpg",
+   "panoramaSmall": "perla/balcony-4k.jpg",
+   "thumb": "perla/balcony-t.jpg",
+   "links": [
+    {
+     "to": "living",
+     "yaw": -150,
+     "pitch": -12
+    }
+   ]
+  },
+  {
+   "id": "hall",
+   "name": "Entrance hall",
+   "panorama": "perla/hall-6k.jpg",
+   "panoramaSmall": "perla/hall-4k.jpg",
+   "thumb": "perla/hall-t.jpg",
+   "links": [
+    {
+     "to": "living",
+     "yaw": -120,
+     "pitch": -12
+    },
+    {
+     "to": "kitchen",
+     "yaw": -45,
+     "pitch": -12
+    },
+    {
+     "to": "bath",
+     "yaw": 30,
+     "pitch": -12
+    },
+    {
+     "to": "bedroom",
+     "yaw": 75,
+     "pitch": -12
+    },
+    {
+     "to": "bedroom2",
+     "yaw": 112,
+     "pitch": -12
+    }
+   ]
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "panorama": "perla/kitchen-6k.jpg",
+   "panoramaSmall": "perla/kitchen-4k.jpg",
+   "thumb": "perla/kitchen-t.jpg",
+   "links": [
+    {
+     "to": "hall",
+     "yaw": 95,
+     "pitch": -12
+    },
+    {
+     "to": "laundry",
+     "yaw": 135,
+     "pitch": -12
+    }
+   ]
+  },
+  {
+   "id": "laundry",
+   "name": "Laundry",
+   "panorama": "perla/laundry-6k.jpg",
+   "panoramaSmall": "perla/laundry-4k.jpg",
+   "thumb": "perla/laundry-t.jpg",
+   "links": [
+    {
+     "to": "kitchen",
+     "yaw": 100,
+     "pitch": -12
+    }
+   ]
+  },
+  {
+   "id": "bedroom",
+   "name": "Double bedroom",
+   "panorama": "perla/bedroom-6k.jpg",
+   "panoramaSmall": "perla/bedroom-4k.jpg",
+   "thumb": "perla/bedroom-t.jpg",
+   "links": [
+    {
+     "to": "hall",
+     "yaw": -165,
+     "pitch": -12
+    },
+    {
+     "to": "terrace",
+     "yaw": 15,
+     "pitch": -12
+    }
+   ]
+  },
+  {
+   "id": "terrace",
+   "name": "Sun terrace",
+   "panorama": "perla/terrace-6k.jpg",
+   "panoramaSmall": "perla/terrace-4k.jpg",
+   "thumb": "perla/terrace-t.jpg",
+   "links": [
+    {
+     "to": "bedroom",
+     "yaw": 0,
+     "pitch": -12
+    }
+   ]
+  },
+  {
+   "id": "bedroom2",
+   "name": "Second bedroom",
+   "panorama": "perla/bedroom2-6k.jpg",
+   "panoramaSmall": "perla/bedroom2-4k.jpg",
+   "thumb": "perla/bedroom2-t.jpg",
+   "links": [
+    {
+     "to": "hall",
+     "yaw": -130,
+     "pitch": -12
+    }
+   ]
+  },
+  {
+   "id": "bath",
+   "name": "Bathroom",
+   "panorama": "perla/bath-6k.jpg",
+   "panoramaSmall": "perla/bath-4k.jpg",
+   "thumb": "perla/bath-t.jpg",
+   "links": [
+    {
+     "to": "hall",
+     "yaw": 75,
+     "pitch": -12
+    }
+   ]
+  }
+ ],
+ "startYaw": -55
+}

@@ -1,3 +1,4 @@
 source-raw/
 .DS_Store
 tour360/node_modules/
+tour360/gpt/

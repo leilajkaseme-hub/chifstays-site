@@ -186,6 +186,17 @@ section{padding:clamp(56px,8vw,104px) 0}
 .gal figure:first-child{grid-row:span 2}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .gal figure:hover img{transform:scale(1.05)}
+.gal{position:relative}
+/* « Visit in 360° »: the walk through the flat (tour360/). */
+.v360-open{
+  position:absolute;left:16px;bottom:16px;z-index:2;display:flex;align-items:center;gap:8px;
+  background:#fff;color:var(--ink,#1b2027);border:0;border-radius:999px;padding:11px 18px 11px 14px;
+  font-family:inherit;font-size:.95rem;font-weight:700;line-height:1;box-shadow:var(--shadow);cursor:pointer;
+}
+.v360-open svg{color:#0a6ba8}
+.v360-open:hover{background:#0a6ba8;color:#fff}
+.v360-open:hover svg{color:#fff}
+.v360-open:disabled{opacity:.7;cursor:progress}
 .gal-more{
   position:absolute;right:16px;bottom:16px;background:rgba(255,255,255,.95);
   border-radius:10px;padding:9px 15px;font-size:.85rem;font-weight:600;box-shadow:var(--shadow);

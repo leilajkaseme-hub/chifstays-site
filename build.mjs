@@ -780,7 +780,12 @@ function listing(s) {
   <div class="gal rv">
       ${gallery}
       ${rest}
+      <button type="button" class="v360-open" data-visit="assets/tour360/${s.key}.json" aria-label="Visit ${esc(s.name)} in 360 degrees">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v20" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Visit in 360°</span>
+      </button>
   </div>
+  <script src="assets/tour360/loader.js" defer></script>
 
   <div class="cols">
     <div>

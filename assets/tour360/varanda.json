@@ -1,0 +1,121 @@
+{
+ "name": "Varanda do Sol",
+ "start": "living",
+ "nodes": [
+  {
+   "id": "living",
+   "name": "Living room",
+   "panorama": "varanda/living-6k.jpg",
+   "panoramaSmall": "varanda/living-4k.jpg",
+   "thumb": "varanda/living-t.jpg",
+   "links": [
+    {
+     "to": "terrace",
+     "yaw": -160,
+     "pitch": -12
+    },
+    {
+     "to": "kitchen",
+     "yaw": 15,
+     "pitch": -12
+    },
+    {
+     "to": "bedroom",
+     "yaw": 45,
+     "pitch": -12
+    },
+    {
+     "to": "bedroom2",
+     "yaw": 65,
+     "pitch": -12
+    }
+   ]
+  },
+  {
+   "id": "terrace",
+   "name": "Sun terrace",
+   "panorama": "varanda/terrace-6k.jpg",
+   "panoramaSmall": "varanda/terrace-4k.jpg",
+   "thumb": "varanda/terrace-t.jpg",
+   "links": [
+    {
+     "to": "living",
+     "yaw": -165,
+     "pitch": -12
+    },
+    {
+     "to": "bedroom",
+     "yaw": 165,
+     "pitch": -12
+    }
+   ]
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen and dining",
+   "panorama": "varanda/kitchen-6k.jpg",
+   "panoramaSmall": "varanda/kitchen-4k.jpg",
+   "thumb": "varanda/kitchen-t.jpg",
+   "links": [
+    {
+     "to": "living",
+     "yaw": -60,
+     "pitch": -12
+    },
+    {
+     "to": "bath",
+     "yaw": -150,
+     "pitch": -12
+    }
+   ]
+  },
+  {
+   "id": "bedroom",
+   "name": "Double bedroom",
+   "panorama": "varanda/bedroom-6k.jpg",
+   "panoramaSmall": "varanda/bedroom-4k.jpg",
+   "thumb": "varanda/bedroom-t.jpg",
+   "links": [
+    {
+     "to": "terrace",
+     "yaw": 0,
+     "pitch": -12
+    },
+    {
+     "to": "living",
+     "yaw": 130,
+     "pitch": -12
+    }
+   ]
+  },
+  {
+   "id": "bedroom2",
+   "name": "Single bedroom",
+   "panorama": "varanda/bedroom2-6k.jpg",
+   "panoramaSmall": "varanda/bedroom2-4k.jpg",
+   "thumb": "varanda/bedroom2-t.jpg",
+   "links": [
+    {
+     "to": "living",
+     "yaw": 150,
+     "pitch": -12
+    }
+   ]
+  },
+  {
+   "id": "bath",
+   "name": "Bathroom",
+   "panorama": "varanda/bath-6k.jpg",
+   "panoramaSmall": "varanda/bath-4k.jpg",
+   "thumb": "varanda/bath-t.jpg",
+   "links": [
+    {
+     "to": "kitchen",
+     "yaw": 105,
+     "pitch": -12
+    }
+   ]
+  }
+ ],
+ "startYaw": -20
+}

@@ -39,24 +39,29 @@ async function openVisit(url, opener) {
   const room = el("div", "v360-room");
   top.append(close, room);
   const hint = el("div", "v360-hint");
-  hint.innerHTML = '<b>Drag to look around</b><span>Tap a white arrow on the floor to walk there</span>';
+  hint.innerHTML = '<b>Drag to look around</b><span>Tap an arrow on the floor to walk into that room</span>';
   const rooms = el("div", "v360-rooms");
   root.append(stage, top, hint, rooms);
   document.body.appendChild(root);
   document.documentElement.classList.add("v360-lock");
 
+  /* Phones and small screens get the 4096 px photo (lighter, and some phones cannot show more), big screens the 6144 px one. */
+  const small = Math.min(screen.width, screen.height) < 700 || (navigator.deviceMemory || 8) <= 4;
+  const names = new Map(data.nodes.map((n) => [n.id, n.name]));
   const nodes = data.nodes.map((n) => ({
     id: n.id, name: n.name, caption: n.name,
-    panorama: abs(n.panorama), thumbnail: n.thumb ? abs(n.thumb) : undefined,
-    links: n.links.map((l) => ({ nodeId: l.to, position: { yaw: l.yaw + "deg", pitch: (l.pitch ?? -25) + "deg" } })),
+    panorama: abs(small && n.panoramaSmall ? n.panoramaSmall : n.panorama), thumbnail: n.thumb ? abs(n.thumb) : undefined,
+    links: n.links.map((l) => ({ nodeId: l.to, position: { yaw: l.yaw + "deg", pitch: (l.pitch ?? -12) + "deg" } })),
     panoData: n.panoData, sphereCorrection: n.north != null ? { pan: n.north + "deg" } : undefined,
   }));
 
   const viewer = new Viewer({
     container: stage,
     navbar: false,
-    defaultZoomLvl: 0,
-    minFov: 40, maxFov: 100,
+    /* Like a normal camera, not a fish eye: about 66 degrees high on a wide screen, wider on a phone held upright. */
+    defaultZoomLvl: innerWidth > innerHeight ? 15 : 0,
+    minFov: 30, maxFov: 100,
+    defaultYaw: (data.startYaw || 0) + "deg",
     mousewheel: true,
     touchmoveTwoFingers: false,
     loadingTxt: "Loading…",
@@ -65,13 +70,19 @@ async function openVisit(url, opener) {
       [GyroscopePlugin, { touchmove: true }],
       [VirtualTourPlugin, {
         positionMode: "manual",
-        renderMode: "3d",
+        // The arrows sit on the floor in front of each door and turn with the room:
+        // tap the one in front of the room you want (2d = placed in the photo).
+        renderMode: "2d",
         nodes,
         startNodeId: data.start || nodes[0].id,
         preload: true,
         transitionOptions: { showLoader: false, speed: "20rpm", effect: "fade", rotation: true },
-        arrowStyle: { element: () => { const d = el("div", "v360-arrow"); d.innerHTML = ARROW; return d; }, size: { width: 84, height: 84 } },
-        arrowsPosition: { minPitch: 0.3 },
+        arrowStyle: { size: { width: 64, height: 64 }, element: (link) => {
+          const d = el("div", "v360-arrow");
+          d.innerHTML = ARROW;
+          d.appendChild(el("span", "v360-go", names.get(link.nodeId) || ""));
+          return d;
+        } },
       }],
     ],
   });

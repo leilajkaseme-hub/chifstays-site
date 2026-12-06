@@ -780,8 +780,9 @@ html.v360-lock,html.v360-lock body{overflow:hidden}
 .v360-chip img{width:100%;height:72px;object-fit:cover;border-radius:9px;display:block}
 .v360-chip span{padding:0 4px 2px;line-height:1.25}
 .v360-chip.on{border-color:#0a6ba8;box-shadow:0 0 0 3px rgba(10,107,168,.35)}
-.v360-arrow{width:100%;height:100%;cursor:pointer;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));transition:transform .15s ease}
+.v360-arrow{position:relative;width:100%;height:100%;cursor:pointer;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));transition:transform .15s ease}
 .v360-arrow:hover{transform:scale(1.08)}
+.v360-go{position:absolute;left:50%;top:100%;margin-top:6px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#1b2027;font:700 14px/1 Figtree,system-ui,sans-serif;padding:7px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
 .v360 button:focus-visible{outline:3px solid #7cc4f5;outline-offset:2px}
 @media(max-width:640px){
   .v360-room{transform:none;margin-left:0;font-size:1rem}
