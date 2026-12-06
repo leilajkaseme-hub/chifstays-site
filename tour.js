@@ -77,7 +77,7 @@
       t.appendChild(el('b', null, s.name));
       if (s.note) t.appendChild(el('small', null, s.note));
       b.appendChild(t);
-      b.onclick = function () { go(i); if (root.classList.contains('tv-open-list')) root.classList.remove('tv-open-list'); };
+      b.onclick = function () { go(i, true); if (root.classList.contains('tv-open-list')) root.classList.remove('tv-open-list'); };
       li.appendChild(b);
       list.appendChild(li);
     });
@@ -115,16 +115,17 @@
     root.addEventListener('keydown', onKey);
   }
 
-  /* Walk to stop i: forward and close = play on to it (a real walk);
-     backwards or far = a short fade and a jump, since a video cannot walk back. */
-  function go(i) {
+  /* Walk to stop i: forward = play on to it (a real walk), up to 2x when the
+     next room is far; backwards, or a room picked far ahead in the list = a
+     short fade and a jump, since a video cannot walk back. */
+  function go(i, picked) {
     if (i < 0 || i >= stops.length) return;
     var to = stops[i].t;
     var now = video.currentTime || 0;
     var ahead = to - now;
     target = i;
     show(i);
-    if (!calm && ahead > 0.05 && ahead <= 30) {
+    if (!calm && ahead > 0.05 && ahead <= (picked ? 15 : 40)) {
       video.playbackRate = ahead > 12 ? 2 : ahead > 6 ? 1.5 : 1;
       var p = video.play();
       if (p && p.catch) p.catch(function () { jump(to); });
