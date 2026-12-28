@@ -281,10 +281,11 @@ const COMING = {
     "roof. The harbour, with its painted boats and poncha bars, is a few minutes away on foot.",
   photos: [
     ["vue-toit", "The real view from the roof, in October 2026"],
-    ["salon",   "The living room, opening onto the balcony"],
-    ["chambre", "One of the two double bedrooms"],
-    ["cuisine", "The kitchen, with a long breakfast bar"],
-    ["jardin",  "The building from the garden"],
+    ["piscine", "Computer image: the pool and sun terrace on the roof"],
+    ["salon",   "Computer image: the living room, opening onto the balcony"],
+    ["chambre", "Computer image: one of the two double bedrooms"],
+    ["cuisine", "Computer image: the kitchen, with a long breakfast bar"],
+    ["jardin",  "Computer image: the building from the garden"],
   ],
   flats: [
     ["Jardim da Baía Suite", "Garden level", "Sliding glass doors run along the living room and the bedrooms, and open straight onto the garden."],
@@ -300,7 +301,7 @@ const COMING = {
 };
 const comingText = (what) => encodeURIComponent(`Hello, please tell me when ${what} in Câmara de Lobos can be booked. My dates: `);
 const comingWa = `https://wa.me/${COMING.whatsapp}?text=${comingText(COMING.name)}`;
-const IMAGE_NOTE = "The view is real, taken from the roof in October 2026. The rooms and the building are computer images made from the architect's plans: the furniture, the finishes and what you see from the windows will differ.";
+const IMAGE_NOTE = "The first picture is real: the view from the roof in October 2026. All the others, the pool included, are computer images made from the architect's plans. The furniture, the finishes and what you see from the windows will differ.";
 
 /* Things to do around the flats. Photos: Wikimedia Commons (free licence,
    credited on the page) and Chifbay's own for the boat. geo is the place
@@ -1112,7 +1113,7 @@ ${nearbyBlock(c).replace('<section class="sand" id="nearby">', '<section id="nea
       numberOfAccommodationUnits: { "@type": "QuantitativeValue", value: c.flats.length },
       amenityFeature: c.shared.map(([, a]) => ({ "@type": "LocationFeatureSpecification", name: a, value: true })),
       containsPlace: c.flats.map(([n]) => ({ "@type": "Apartment", name: n, numberOfBedrooms: 2, numberOfBathroomsTotal: 2 })),
-      image: c.photos.map((p) => `${SITE}/assets/${c.dir}/${p[0]}.webp`),
+      image: `${SITE}/assets/${c.dir}/vue-toit.webp`, // the only real photo so far
     },
   });
 }
