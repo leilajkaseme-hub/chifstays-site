@@ -1101,7 +1101,7 @@ ${nearbyBlock(c).replace('<section class="sand" id="nearby">', '<section id="nea
     canonical: `${SITE}${url(c.slug)}`,
     active: "Câmara de Lobos",
     map: true,
-    image: `${SITE}/assets/gbp/camara-vue-toit.jpg`,
+    image: `${SITE}/assets/og/baia-suites.jpg`,
     body,
     jsonld: {
       "@context": "https://schema.org",
