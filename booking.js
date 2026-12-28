@@ -23,6 +23,14 @@
   if (!root) return;
 
   var STAY = root.dataset.stay;
+
+  // Which site sent this guest ("residences.pt/perla-do-oceano"), kept until the tab closes and saved with the booking.
+  var source = '';
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('utm_source')) sessionStorage.setItem('source', q.get('utm_source') + (q.get('utm_campaign') ? '/' + q.get('utm_campaign') : ''));
+    source = sessionStorage.getItem('source') || '';
+  } catch (e) { /* storage off: the booking works the same */ }
   var NIGHTLY = Number(root.dataset.nightly);
   var MIN = Number(root.dataset.min);
   var LEAD = Number(root.dataset.lead);
@@ -300,7 +308,7 @@
     fetch(API + '/v1/checkout', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ stay: STAY, from: from, to: to, name: name, email: mail, phone: phone }),
+      body: JSON.stringify({ stay: STAY, from: from, to: to, name: name, email: mail, phone: phone, source: source }),
     })
       .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, b: b }; }); })
       .then(function (res) {
