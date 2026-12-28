@@ -254,6 +254,54 @@ const STAYS = [
   },
 ];
 
+/* Three new flats in one small building in Câmara de Lobos, opening 1 October 2027
+   (Theo, 28 Dec 2026: « ajouter les trois apparts, à partir du 1er octobre, en à venir »).
+   Not in STAYS on purpose: STAYS drives prices, the calendar, reviews and licences, and
+   these have none yet. Facts come from the architect's plans (project 1135-ARQ): three
+   two-bedroom, two-bathroom flats on the garden level, first and second floor, a lift, a
+   garage, a pool and sun terrace on the roof. The sea view is claimed for the roof only:
+   that is the one we have on film (25 Oct 2026). The pictures are computer images made
+   from the plans, and the page says so.
+   When a flat opens: move it to STAYS with its own photos, price, licence and calendar. */
+const COMING = {
+  key: "camara",
+  slug: "camara-de-lobos",
+  name: "Baía Suites",
+  dir: "camara",
+  area: "Câmara de Lobos, Madeira",
+  geo: [32.649133, -16.976358],
+  opens: "1 October 2027",
+  opensIso: "2027-10-01",
+  /* Chifbay's number and mailbox, the same as on the Google Maps profiles. */
+  whatsapp: "351937200320",
+  email: "hello@chifbay.com",
+  intro:
+    "Three new apartments in one small building in the middle of Câmara de Lobos, the fishing village next to " +
+    "Funchal. Each has two double bedrooms and two bathrooms, and all three share a pool and a sun terrace on the " +
+    "roof. The harbour, with its painted boats and poncha bars, is a few minutes away on foot.",
+  photos: [
+    ["vue-toit", "The real view from the roof, in October 2026"],
+    ["salon",   "The living room, opening onto the balcony"],
+    ["chambre", "One of the two double bedrooms"],
+    ["cuisine", "The kitchen, with a long breakfast bar"],
+    ["jardin",  "The building from the garden"],
+  ],
+  flats: [
+    ["Jardim da Baía Suite", "Garden level", "Sliding glass doors run along the living room and the bedrooms, and open straight onto the garden."],
+    ["Brisa da Baía Suite", "First floor", "A deep, shaded balcony in front of the living room and the bedrooms, with room for a table outside."],
+    ["Céu da Baía Suite", "Second floor", "The highest of the three, with its own balcony. The pool on the roof is one level up."],
+  ],
+  shared: [
+    ["swimming-pool", "Pool on the roof", "Shared by the three apartments"],
+    ["sun-horizon", "Sun terrace", "Over the village to the sea"],
+    ["garage", "Garage", "Under the building"],
+    ["elevator", "Lift", "From the garden level up"],
+  ],
+};
+const comingText = (what) => encodeURIComponent(`Hello, please tell me when ${what} in Câmara de Lobos can be booked. My dates: `);
+const comingWa = `https://wa.me/${COMING.whatsapp}?text=${comingText(COMING.name)}`;
+const IMAGE_NOTE = "The view is real, taken from the roof in October 2026. The rooms and the building are computer images made from the architect's plans: the furniture, the finishes and what you see from the windows will differ.";
+
 /* Things to do around the flats. Photos: Wikimedia Commons (free licence,
    credited on the page) and Chifbay's own for the boat. geo is the place
    itself; the page shows the straight-line distance from each flat. */
@@ -301,15 +349,16 @@ const fmtKm = (k) => (k < 1 ? `${Math.round(k * 10) * 100} m` : `${k.toFixed(1)}
 /* Cards of what to do nearby. On a flat page they are sorted by distance
    from that flat and show it; on the home page they keep the list order. */
 const nearbyBlock = (stay) => {
-  const list = stay ? [...NEARBY].sort((x, y) => km(stay.geo, x.geo) - km(stay.geo, y.geo)) : NEARBY;
+  /* A flat in Câmara de Lobos does not need Câmara de Lobos as a day out. */
+  const list = stay ? NEARBY.filter((n) => n.key !== stay.key).sort((x, y) => km(stay.geo, x.geo) - km(stay.geo, y.geo)) : NEARBY;
   return `<section${stay ? ' class="sand"' : ""} id="nearby">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="eyebrow">Around ${stay ? "the flat" : "the flats"}</p>
+      <p class="eyebrow">Around ${stay && stay !== COMING ? "the flat" : "the flats"}</p>
       <h2>What to do nearby</h2>
       <p class="lede">${stay
         ? `Sorted by distance from ${esc(stay.name)}, as the crow flies. Buses, Bolt and Uber cover all of it; we are happy to tell you what we would do.`
-        : "Both flats are on the west side of Funchal, between the Lido and Praia Formosa. Everything below is a short bus, Bolt or Uber ride away."}</p>
+        : "Both open flats are on the west side of Funchal, between the Lido and Praia Formosa. Everything below is a short bus, Bolt or Uber ride away."}</p>
     </div>
     <div class="near rv-group">
       ${list.map((n) => `<article class="near-card rv">
@@ -324,7 +373,7 @@ const nearbyBlock = (stay) => {
     </div>
     <details class="near-credits">
       <summary>Photo credits</summary>
-      <p>${NEARBY.filter((n) => n.credit).map((n) => `${esc(n.name)}: <a href="${n.credit[2]}" rel="noopener">${esc(n.credit[0])}</a>, ${esc(n.credit[1])}`).join(" · ")}. From Wikimedia Commons, cropped. The boat photo is ours.</p>
+      <p>${list.filter((n) => n.credit).map((n) => `${esc(n.name)}: <a href="${n.credit[2]}" rel="noopener">${esc(n.credit[0])}</a>, ${esc(n.credit[1])}`).join(" · ")}. From Wikimedia Commons, cropped. The boat photo is ours.</p>
     </details>
   </div>
 </section>`;
@@ -502,6 +551,7 @@ ${map ? '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leafl
       ${link("/", "Home")}
       ${link("/perla-do-oceano", "Perla do Oceano")}
       ${link("/varanda-do-sol", "Varanda do Sol")}
+      ${link(url(COMING.slug), "Câmara de Lobos")}
       ${link("/#reviews", "Reviews")}
       ${link("/#boat", "The boat")}
     </div>
@@ -515,13 +565,14 @@ ${body}
     <div class="foot-grid">
       <div>
         <div class="foot-brand">${brandFoot}</div>
-        <p style="max-width:38ch;margin:0">Two apartments in Funchal, Madeira, looked after by ${HOST.name}. Both licensed. Book direct, no service fee.</p>
+        <p style="max-width:38ch;margin:0">Two apartments in Funchal, Madeira, looked after by ${HOST.name}. Both licensed. Book direct, no service fee. Three more open in Câmara de Lobos on ${COMING.opens}.</p>
       </div>
       <div>
         <h4>The apartments</h4>
         <ul>
           <li><a href="/perla-do-oceano">Perla do Oceano</a></li>
           <li><a href="/varanda-do-sol">Varanda do Sol</a></li>
+          <li><a href="${url(COMING.slug)}">${COMING.name}, from ${COMING.opens}</a></li>
         </ul>
       </div>
       <div>
@@ -591,7 +642,8 @@ function home() {
       <p class="eyebrow">Funchal · Madeira</p>
       <h1>Two apartments, both with the sea in the window</h1>
       <p class="lede">Both sleep three, both have two bedrooms and a terrace of their own. One looks over
-      Funchal bay from Barreiros, the other sits on the cliff above Praia Formosa.</p>
+      Funchal bay from Barreiros, the other sits on the cliff above Praia Formosa. Three more open in
+      <a class="in-link" href="#${COMING.slug}">Câmara de Lobos</a> on ${COMING.opens}.</p>
     </div>
     <div class="hero-facts rv">
       <span><b>${STAYS.length}</b> apartments</span>
@@ -628,6 +680,32 @@ ${STAYS.map((s, i) => `
     </div>
   </div>
 </section>`).join("\n")}
+
+<section class="flat" id="${COMING.slug}">
+  <div class="wrap flat-in">
+    <div class="rv">
+      <div class="flat-shots">
+        ${COMING.photos.slice(0, 3).map((ph, j) => `<figure${j ? "" : ' class="lead"'}>${img(COMING, ph)}</figure>`).join("\n        ")}
+      </div>
+      <p class="img-note">${IMAGE_NOTE}</p>
+    </div>
+    <div class="flat-copy rv">
+      <span class="badge-flat">Opening ${COMING.opens}</span>
+      <h2>${esc(COMING.name)}</h2>
+      <p class="flat-where">${esc(COMING.area)}</p>
+      <div class="stay-meta">
+        <span>${ICON.key} ${COMING.flats.length} apartments</span>
+        <span>${ICON.bed} 2 bedrooms each</span>
+        <span>${ICON.bath} 2 bathrooms each</span>
+      </div>
+      <p>Three new apartments in one small building, a few minutes on foot from the harbour, with a pool and a sun terrace on the roof.</p>
+      <div class="stay-cta">
+        <a class="btn btn-p" href="${url(COMING.slug)}">See the three apartments</a>
+        <a class="btn btn-o" href="${comingWa}" rel="noopener" target="_blank">Tell me when it opens</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="reviews">
   <div class="wrap">
@@ -716,11 +794,14 @@ ${nearbyBlock(null)}
         the rest is paid when you arrive. The
         calendar shows what is actually free: it reads the same availability as Airbnb, Vrbo and Booking, so a
         night sold anywhere is closed everywhere.</p></details>
+      <details><summary>When can I book the flats in Câmara de Lobos?</summary>
+        <p>They open on ${COMING.opens}. Prices and the calendar are not online yet.
+        <a class="in-link" href="${url(COMING.slug)}">Send us your dates</a> and we write to you as soon as they are.</p></details>
       <details><summary>Is it cheaper than Airbnb?</summary>
         <p>Yes. You pay the same price as on Airbnb without Airbnb's fees, with the same weekly (5%) and monthly (10%)
         discounts. Only 20% is paid online to book; the rest is paid on arrival.</p></details>
       <details><summary>How many people can stay?</summary>
-        <p>Three in each apartment. Both have two bedrooms, two beds and one bathroom.</p></details>
+        <p>Three in each apartment in Funchal. Both have two bedrooms, two beds and one bathroom.</p></details>
       <details><summary>Is there parking?</summary>
         <p>Varanda do Sol comes with free parking on site. Perla do Oceano has free street parking nearby.</p></details>
       <details><summary>Who looks after the flats?</summary>
@@ -735,7 +816,7 @@ ${nearbyBlock(null)}
 
   return shell({
     title: "Chifstay — two apartments to rent in Funchal, Madeira",
-    desc: "Two licensed apartments in Funchal, Madeira, each sleeping three with two bedrooms and a private terrace over the sea. Perla do Oceano in Barreiros and Varanda do Sol above Praia Formosa.",
+    desc: "Two licensed apartments in Funchal, Madeira, each sleeping three with two bedrooms and a private terrace over the sea. Perla do Oceano in Barreiros and Varanda do Sol above Praia Formosa. Three more open in Câmara de Lobos in October 2027.",
     canonical: SITE + url(),
     active: "Home",
     image: `${SITE}/assets/gbp/perla-terrasse-vue-mer.jpg`,
@@ -923,6 +1004,119 @@ ${nearbyBlock(s)}
 }
 
 
+/* ------------------------------------------------- the three flats to come
+ * No price, no calendar, no rating and no licence number: there is none yet.
+ * The page has one job, to let a guest ask to be told. */
+function coming(c) {
+  const body = `
+<div class="wrap listing-head">
+  <div class="rv">
+    <p class="eyebrow">${esc(c.area)}</p>
+    <h1>${esc(c.name)}</h1>
+    <div class="listing-sub">
+      <span class="badge-flat">Opening ${c.opens}</span>
+      <span>${c.flats.length} new apartments</span>
+      <span>·</span><span>Pool on the roof</span>
+    </div>
+  </div>
+
+  <div class="gal rv">
+      ${c.photos.slice(0, 5).map((p, i) => `<figure>${img(c, p)}${i === 4 && c.photos.length > 5 ? `<span class="gal-more">Show all ${c.photos.length} pictures</span>` : ""}</figure>`).join("\n      ")}
+      ${c.photos.slice(5).map((p) => `<figure hidden>${img(c, p)}</figure>`).join("\n      ")}
+  </div>
+  <p class="img-note">${IMAGE_NOTE}</p>
+
+  <div class="cols">
+    <div>
+      <section style="padding-top:0">
+        <div class="facts rv">
+          <span>${ICON.key} <b>${c.flats.length}</b> apartments</span>
+          <span>${ICON.bed} <b>2</b> bedrooms each</span>
+          <span>${ICON.bath} <b>2</b> bathrooms each</span>
+        </div>
+        <p class="lede rv">${esc(c.intro)}</p>
+      </section>
+
+      <section style="padding-top:14px" id="flats">
+        <h2 class="rv" style="margin-bottom:22px">The three apartments</h2>
+        <div class="feats rv-group" style="grid-template-columns:1fr;gap:14px">
+          ${c.flats.map(([n, floor, text]) => `<div class="feat rv"><p class="feat-floor">${esc(floor)}</p><h3>${esc(n)}</h3><p>${esc(text)} Two double bedrooms, two bathrooms.</p></div>`).join("\n          ")}
+        </div>
+      </section>
+
+      <section style="padding-top:14px" id="amenities">
+        <h2 class="rv" style="margin-bottom:22px">In the building</h2>
+        <ul class="amen rv">
+          ${c.shared.map(([ic, label, note]) => `<li>${aicon(ic)}<span>${esc(label)}<small>${esc(note)}</small></span></li>`).join("\n          ")}
+        </ul>
+      </section>
+    </div>
+
+    <aside>
+      <div class="book rv" id="book">
+        <h3>Opening ${c.opens}</h3>
+        <p style="color:var(--ink-2);font-size:.94rem;margin:0 0 18px">Prices and the calendar are not online yet. Send us your dates and we write to you as soon as you can book.</p>
+        <a class="btn btn-p" href="${comingWa}" rel="noopener" target="_blank">Write to us on WhatsApp</a>
+        <a class="btn btn-o" style="margin-top:10px" href="mailto:${c.email}?subject=${encodeURIComponent(c.name + ", Câmara de Lobos")}&amp;body=${comingText(c.name)}">Send an email</a>
+        <ul class="book-list">
+          <li><span>First night</span><b>${c.opens}</b></li>
+          <li><span>Apartments</span><b>${c.flats.length}</b></li>
+          <li><span>Bedrooms</span><b>2 each</b></li>
+          <li><span>Bathrooms</span><b>2 each</b></li>
+          <li><span>Licence</span><b>Shown here before opening</b></li>
+        </ul>
+        <p class="note">Nothing to pay now, and no obligation.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="sand" id="where">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Where you will be</p>
+      <h2>In the middle of Câmara de Lobos</h2>
+      <p class="lede">The circle shows the area. The harbour is just south of it, and Funchal is the next town along the coast.</p>
+    </div>
+    <div class="map rv" id="map" data-lat="${c.geo[0]}" data-lng="${c.geo[1]}" role="img"
+         aria-label="Map of ${esc(c.area)}"></div>
+  </div>
+</section>
+
+${nearbyBlock(c).replace('<section class="sand" id="nearby">', '<section id="nearby">')}
+
+<section class="sand">
+  <div class="wrap" style="text-align:center">
+    <h2 class="rv">Coming to Madeira before then?</h2>
+    <p class="lede rv" style="margin:14px auto 26px">Our two apartments in Funchal are open now.</p>
+    <a class="btn btn-p btn-lg rv" href="/">See the Funchal apartments</a>
+  </div>
+</section>
+`;
+
+  return shell({
+    title: `${c.name}: three new apartments in Câmara de Lobos, Madeira | Chifstay`,
+    desc: `Three new two-bedroom apartments in Câmara de Lobos, Madeira, with a pool on the roof, a lift and a garage. Opening ${c.opens}. Send us your dates.`,
+    canonical: `${SITE}${url(c.slug)}`,
+    active: "Câmara de Lobos",
+    map: true,
+    image: `${SITE}/assets/gbp/camara-vue-toit.jpg`,
+    body,
+    jsonld: {
+      "@context": "https://schema.org",
+      "@type": "ApartmentComplex",
+      name: `${c.name} by Chifstays`,
+      description: `${c.intro} Opening ${c.opens}.`,
+      url: `${SITE}${url(c.slug)}`,
+      address: { "@type": "PostalAddress", addressLocality: "Câmara de Lobos", addressRegion: "Madeira", addressCountry: "PT" },
+      numberOfAccommodationUnits: { "@type": "QuantitativeValue", value: c.flats.length },
+      amenityFeature: c.shared.map(([, a]) => ({ "@type": "LocationFeatureSpecification", name: a, value: true })),
+      containsPlace: c.flats.map(([n]) => ({ "@type": "Apartment", name: n, numberOfBedrooms: 2, numberOfBathroomsTotal: 2 })),
+      image: c.photos.map((p) => `${SITE}/assets/${c.dir}/${p[0]}.webp`),
+    },
+  });
+}
+
 /* ------------------------------------------------------- after the payment
  * Stripe sends the guest back here. The page asks the Worker what actually
  * happened rather than believing the URL, because anything in a query string
@@ -995,11 +1189,13 @@ function bookingDone() {
 writeFileSync("index.html", home());
 writeFileSync("booking-done.html", bookingDone());
 for (const s of STAYS) writeFileSync(`${s.slug}.html`, listing(s));
+writeFileSync(`${COMING.slug}.html`, coming(COMING));
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${SITE}${url()}</loc></url>
 ${STAYS.map((s) => `  <url><loc>${SITE}${url(s.slug)}</loc></url>`).join("\n")}
+  <url><loc>${SITE}${url(COMING.slug)}</loc></url>
 </urlset>
 `;
 writeFileSync("sitemap.xml", sitemap);
