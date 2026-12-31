@@ -268,6 +268,7 @@ footer ul{list-style:none;margin:0;padding:0}
 footer li{margin-bottom:9px}
 .foot-brand{font-size:1.3rem;font-weight:800;color:#fff;letter-spacing:-.03em;margin-bottom:12px}
 .foot-brand span{color:var(--sea)}
+.foot-more{margin-top:22px}
 .foot-legal{border-top:1px solid rgba(255,255,255,.13);padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between;color:var(--ink-3);font-size:.83rem}
 
 /* Re:solve credit, last item of the bottom row (build.mjs, RS_CREDIT). Plain text, same
