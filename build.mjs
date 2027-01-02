@@ -1191,9 +1191,31 @@ function bookingDone() {
   });
 }
 
+/* ------------------------------------------- guest form (chifstays.com/form)
+   The police form each guest fills in. Everything on the page is made by form.js, in 5 languages. */
+function guestForm() {
+  const stays = Object.fromEntries(STAYS.map((s) => [s.slug === "perla-do-oceano" ? "perla" : "varanda", { name: s.name, img: `assets/mail/${s.slug === "perla-do-oceano" ? "perla" : "varanda"}.jpg` }]));
+  return shell({
+    title: "Guest registration | Chifstay",
+    desc: "Fill in your guest form before you arrive. One person can do it for everyone.",
+    canonical: `${SITE}/form`,
+    image: `${SITE}/assets/mail/perla.jpg`,
+    noindex: true,
+    body: `
+<section class="gf-page">
+  <div class="wrap gf-wrap" id="gf" data-stays="${esc(JSON.stringify(stays))}">
+    <h1>Guest registration</h1>
+    <noscript><p class="lede">This form needs JavaScript. Write to hello@chifbay.com and we will help you.</p></noscript>
+  </div>
+</section>`,
+    jsonld: { "@context": "https://schema.org", "@type": "WebPage", name: "Guest registration" },
+  }).replace('<script src="app.js"></script>', '<script src="app.js"></script>\n<script src="form.js"></script>');
+}
+
 /* ------------------------------------------------------------------- write */
 writeFileSync("index.html", home());
 writeFileSync("booking-done.html", bookingDone());
+writeFileSync("form.html", guestForm());
 for (const s of STAYS) writeFileSync(`${s.slug}.html`, listing(s));
 writeFileSync(`${COMING.slug}.html`, coming(COMING));
 
